@@ -1,0 +1,1 @@
+{"description":"One funny line — entry for the make.fun contest 'One Funny Line'.","license":"MIT","main":"main.ts","name":"one-funny-line","private":true,"scripts":{"start":"node main.ts"},"type":"module","version":"1.0.0"}
