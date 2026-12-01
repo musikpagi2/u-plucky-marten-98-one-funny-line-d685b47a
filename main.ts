@@ -9,18 +9,35 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const OUTPUT_PATH = "/output/entry.txt";
 
 // Setup: an ordinary smart appliance doing something very human.
-function setup(): string {
-  return "My smart fridge just emailed me a breakup letter:";
+function setupPart(): { subject: string; action: string } {
+  return {
+    subject: "My smart fridge",
+    action: "just emailed me a breakup letter:",
+  };
 }
 
 // Payoff: the fridge's complaint flips the usual roles —
 // it is the one feeling used, not the owner.
-function punchline(): string {
-  return "it says I only open it when I'm lonely, never when I'm hungry.";
+function punchlinePart(): { claim: string; contrast: string } {
+  return {
+    claim: "it says I only open it when I'm lonely,",
+    contrast: "never when I'm hungry.",
+  };
+}
+
+function joinParts(parts: string[]): string {
+  return parts.join(" ");
 }
 
 function buildLine(): string {
-  return `${setup()} ${punchline()}`;
+  const setup = setupPart();
+  const punchline = punchlinePart();
+  return joinParts([
+    setup.subject,
+    setup.action,
+    punchline.claim,
+    punchline.contrast,
+  ]);
 }
 
 function main(): void {
